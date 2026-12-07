@@ -54,6 +54,13 @@ footer{max-width:760px;margin:64px auto 0;padding:20px 24px 40px;border-top:1px 
 
 @media (max-width:600px){header{padding-top:40px}h1{font-size:26px}.judul{display:none}}
 @media print{body{background:#fff}.copy{display:none}.jendela{box-shadow:0 0 0 1px #d5d9e0}section{break-inside:avoid}}
+
+.tab{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#e7e9ee;border-radius:10px;margin:4px 0 0}
+.tab button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:7px;cursor:pointer}
+.tab button:hover{color:var(--ink)}
+.tab button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,33,61,.12)}
+.panel[hidden]{display:none}
+@media print{.tab{display:none}.panel[hidden]{display:block}.panel{margin-bottom:24px}}
 </style>
 </head>
 <body>
@@ -75,20 +82,55 @@ footer{max-width:760px;margin:64px auto 0;padding:20px 24px 40px;border-top:1px 
 
 <section>
 <h2>Prompt utama</h2>
-<p class="ket">Memakai data contoh yang sudah ada di folder. Hasilnya siap dalam sekitar 10 menit.</p>
-<div class="prompt" data-label="Prompt utama" data-gaya="utama">Tolong analisa data contoh di folder sample-data/01-manufaktur-garmen. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
+<p class="ket">Pilih salah satu dari empat data contoh (fiktif) yang sudah ada di folder. Hasilnya siap dalam sekitar 10 menit.</p>
+<div class="tab" role="tablist">
+<button type="button" role="tab" data-kasus="garmen" aria-selected="true">Garmen</button>
+<button type="button" role="tab" data-kasus="distribusi" aria-selected="false">Distribusi FMCG</button>
+<button type="button" role="tab" data-kasus="makanan" aria-selected="false">Makanan-minuman</button>
+<button type="button" role="tab" data-kasus="logam" aria-selected="false">Komponen logam</button>
+</div>
+<div class="panel" data-kasus="garmen">
+<div class="prompt" data-label="Prompt utama: Garmen" data-gaya="utama">Tolong analisa data contoh di folder sample-data/01-manufaktur-garmen. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
 
 Profil singkat: pabrik garmen di Jawa Barat, 1.450 karyawan (tahun lalu 1.380), biaya gaji Rp45 miliar setahun. Pembanding di bursa: BELL, POLU, ZONE, dan PBRX.
 
 Pakai semua skill yang ada: rasio dan red flag dari laporan tahunan, board brief, kesiapan data (pakai jawaban contoh), risiko pajak, perbandingan dengan emiten, laporan bulanan Oktober 2026, uji ketahanan kas 12 bulan (termasuk skenario ekonomi Jawa Barat dan skenario penjualan turun 20% dengan harga bahan naik 10%), kondisi ekonomi daerah, tinjauan global, berita 90 hari terakhir, modal kerja dan profitabilitas (pakai template contoh), efisiensi SDM, benchmark gaji, serta RKAP 2027.
 
 Gabungkan semuanya menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+</div>
+<div class="panel" data-kasus="distribusi" hidden>
+<div class="prompt" data-label="Prompt utama: Distribusi FMCG" data-gaya="utama">Tolong analisa data contoh di folder sample-data/02-distribusi-fmcg. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
+
+Profil singkat: distributor barang konsumsi di Jawa Timur, 620 karyawan (tahun lalu 580), biaya gaji Rp45 miliar setahun. Pembanding di bursa: EPMT, TGKA, dan WICO.
+
+Pakai semua skill yang ada: rasio dan red flag dari laporan tahunan, board brief, kesiapan data (pakai jawaban contoh), risiko pajak, perbandingan dengan emiten, laporan bulanan Oktober 2026, uji ketahanan kas 12 bulan (termasuk skenario ekonomi Jawa Timur dan skenario piutang ritel modern mundur 15 hari dengan bunga naik 2 poin), kondisi ekonomi daerah, tinjauan global, berita 90 hari terakhir, modal kerja dan profitabilitas (pakai template contoh), efisiensi SDM, benchmark gaji, serta RKAP 2027.
+
+Gabungkan semuanya menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+</div>
+<div class="panel" data-kasus="makanan" hidden>
+<div class="prompt" data-label="Prompt utama: Makanan-minuman" data-gaya="utama">Tolong analisa data contoh di folder sample-data/03-makanan-minuman. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
+
+Profil singkat: pabrik makanan ringan dan minuman kemasan di Jawa Tengah, 780 karyawan (tahun lalu 760), biaya gaji Rp38 miliar setahun. Pembanding di bursa: MYOR, GOOD, STTP, dan CLEO.
+
+Pakai semua skill yang ada: rasio dan red flag dari laporan tahunan, board brief, kesiapan data (pakai jawaban contoh), risiko pajak, perbandingan dengan emiten, laporan bulanan Oktober 2026, uji ketahanan kas 12 bulan (termasuk skenario ekonomi Jawa Tengah dan skenario harga bahan naik 15% dengan penjualan turun 10%), kondisi ekonomi daerah, tinjauan global, berita 90 hari terakhir, modal kerja dan profitabilitas (pakai template contoh), efisiensi SDM, benchmark gaji, serta RKAP 2027.
+
+Gabungkan semuanya menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+</div>
+<div class="panel" data-kasus="logam" hidden>
+<div class="prompt" data-label="Prompt utama: Komponen logam" data-gaya="utama">Tolong analisa data contoh di folder sample-data/04-komponen-logam. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
+
+Profil singkat: pabrik komponen logam presisi untuk otomotif di Banten, 410 karyawan (tahun lalu 420), biaya gaji Rp27 miliar setahun. Pembanding di bursa: AUTO, SMSM, DRMA, dan INDS.
+
+Pakai semua skill yang ada: rasio dan red flag dari laporan tahunan, board brief, kesiapan data (pakai jawaban contoh), risiko pajak, perbandingan dengan emiten, laporan bulanan Oktober 2026, uji ketahanan kas 12 bulan (termasuk skenario ekonomi Banten dan skenario penjualan turun 15% dengan bunga naik 2 poin, lalu cek kovenan DSCR 1,25x), kondisi ekonomi daerah, tinjauan global, berita 90 hari terakhir, modal kerja dan profitabilitas (pakai template contoh), efisiensi SDM, benchmark gaji, serta RKAP 2027.
+
+Gabungkan semuanya menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+</div>
 </section>
 
 <section>
 <h2>Pertanyaan lanjutan</h2>
 <p class="ket">Opsional, setelah prompt utama selesai.</p>
-<div class="prompt" data-label="Menggali penyebab">Laba naik, tapi kas operasi justru negatif. Kenapa bisa begitu? Tolong pisahkan mana penyebab dari luar dan mana dari dalam perusahaan.</div>
+<div class="prompt" data-label="Menggali penyebab">Apa yang paling membebani kinerja perusahaan ini? Tolong pisahkan mana penyebab dari luar dan mana dari dalam perusahaan.</div>
 <div class="prompt" data-label="Versi untuk bank">Buatkan versi ringkasan untuk bank. Fokus pada kemampuan bayar utang dan kovenan kalau bunga naik 2 poin.</div>
 <div class="prompt" data-label="Data yang perlu dilengkapi">Data apa saja yang perlu kami kumpulkan supaya penyebabnya bisa dipastikan? Urutkan dari yang paling berpengaruh.</div>
 </section>
@@ -132,6 +174,15 @@ document.querySelectorAll('.prompt').forEach(function(el){
   });
   bar.appendChild(lampu);bar.appendChild(judul);bar.appendChild(b);
   el.parentNode.insertBefore(win,el);win.appendChild(bar);win.appendChild(el);
+});
+</script>
+<script>
+document.querySelectorAll('.tab button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var id=btn.dataset.kasus;
+    document.querySelectorAll('.tab button').forEach(function(b){b.setAttribute('aria-selected',b===btn?'true':'false');});
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.kasus!==id;});
+  });
 });
 </script>
 </body>
