@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Prompt Workshop | TQ Board Insight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--text:#3d4a5c;--muted:#6b7686;--line:#e3e7ed;--bg:#f3f4f7;--accent:#0e6e86;--mark:#fdf1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.7 "Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:0 24px}
+b{color:var(--ink);font-weight:600}
+
+header{padding:64px 0 8px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;color:var(--ink);font-weight:700;margin:0 0 10px}
+header p{margin:0;color:var(--muted);font-size:16.5px}
+
+section{padding-top:52px}
+h2{font-size:19px;color:var(--ink);font-weight:700;margin:0 0 4px}
+.ket{color:var(--muted);margin:0 0 18px}
+
+ol.cara{margin:14px 0 0;padding:18px 22px 18px 42px;background:#fff;border:1px solid var(--line);border-radius:12px}
+ol.cara li{margin:4px 0;padding-left:4px}
+
+/* Jendela ala Mac */
+.jendela{background:#fff;border-radius:12px;margin:18px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(20,33,61,.08),0 1px 2px rgba(20,33,61,.06),0 18px 36px -22px rgba(20,33,61,.35)}
+.bar{position:relative;display:flex;align-items:center;height:42px;padding:0 10px 0 14px;background:linear-gradient(#f7f7f8,#ececef);border-bottom:1px solid #dcdde1}
+.lampu{display:flex;gap:8px}
+.lampu i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.lampu i:nth-child(1){background:#ff5f57}
+.lampu i:nth-child(2){background:#febc2e}
+.lampu i:nth-child(3){background:#28c840}
+.judul{position:absolute;left:50%;transform:translateX(-50%);max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:#4b5563}
+.copy{margin-left:auto;display:flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border:1px solid #cfd2d8;background:#fff;color:var(--ink);border-radius:7px;cursor:pointer}
+.copy svg{width:15px;height:15px;display:block}
+.copy:hover{border-color:var(--ink)}
+.copy.ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.prompt{margin:0;padding:18px 20px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75;color:var(--ink)}
+.isian{background:var(--mark);border-radius:4px;padding:0 3px}
+.jendela.utama .copy{background:var(--ink);border-color:var(--ink);color:#fff}
+.jendela.utama .copy:hover{background:var(--accent);border-color:var(--accent)}
+
+.catatan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:16px;font-size:14.5px}
+.catatan p{margin:0}
+.perintah{display:block;margin-top:10px;padding:9px 12px;background:var(--bg);border-radius:8px;font:13px Consolas,"Cascadia Mono",Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+
+ul.daftar{margin:14px 0 0;padding:16px 22px 16px 42px;background:#fff;border:1px solid var(--line);border-radius:12px}
+ul.daftar li{margin:4px 0;padding-left:4px}
+
+footer{max-width:760px;margin:64px auto 0;padding:20px 24px 40px;border-top:1px solid #dfe2e8;color:var(--muted);font-size:13.5px}
+
+@media (max-width:600px){header{padding-top:40px}h1{font-size:26px}.judul{display:none}}
+@media print{body{background:#fff}.copy{display:none}.jendela{box-shadow:0 0 0 1px #d5d9e0}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Panduan Prompt Workshop</h1>
+<p>Satu prompt untuk menyusun report dan slide rapat direksi dari laporan keuangan.</p>
+</header>
+
+<section>
+<h2>Cara memakai</h2>
+<ol class="cara">
+<li>Buka folder <b>corporate-health-check</b> di AI agent Anda.</li>
+<li>Kalau baru pertama kali, ketik <b>/setup</b> dan tunggu sampai selesai.</li>
+<li>Klik ikon salin di pojok kanan prompt, tempel ke chat, lalu tekan Enter.</li>
+</ol>
+</section>
+
+<section>
+<h2>Prompt utama</h2>
+<p class="ket">Memakai data contoh yang sudah ada di folder. Hasilnya siap dalam sekitar 10 menit.</p>
+<div class="prompt" data-label="Prompt utama" data-gaya="utama">Tolong analisa data contoh di folder sample-data/01-manufaktur-garmen. Langsung jalankan dengan setelan bawaan, tidak perlu bertanya dulu dan tidak perlu menutup dengan pertanyaan.
+
+Profil singkat: pabrik garmen di Jawa Barat, 1.450 karyawan (tahun lalu 1.380), biaya gaji Rp45 miliar setahun. Pembanding di bursa: BELL, POLU, ZONE, dan PBRX.
+
+Pakai semua skill yang ada: rasio dan red flag dari laporan tahunan, board brief, kesiapan data (pakai jawaban contoh), risiko pajak, perbandingan dengan emiten, laporan bulanan Oktober 2026, uji ketahanan kas 12 bulan (termasuk skenario ekonomi Jawa Barat dan skenario penjualan turun 20% dengan harga bahan naik 10%), kondisi ekonomi daerah, tinjauan global, berita 90 hari terakhir, modal kerja dan profitabilitas (pakai template contoh), efisiensi SDM, benchmark gaji, serta RKAP 2027.
+
+Gabungkan semuanya menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+</section>
+
+<section>
+<h2>Pertanyaan lanjutan</h2>
+<p class="ket">Opsional, setelah prompt utama selesai.</p>
+<div class="prompt" data-label="Menggali penyebab">Laba naik, tapi kas operasi justru negatif. Kenapa bisa begitu? Tolong pisahkan mana penyebab dari luar dan mana dari dalam perusahaan.</div>
+<div class="prompt" data-label="Versi untuk bank">Buatkan versi ringkasan untuk bank. Fokus pada kemampuan bayar utang dan kovenan kalau bunga naik 2 poin.</div>
+<div class="prompt" data-label="Data yang perlu dilengkapi">Data apa saja yang perlu kami kumpulkan supaya penyebabnya bisa dipastikan? Urutkan dari yang paling berpengaruh.</div>
+</section>
+
+<section>
+<h2>Memakai data sendiri</h2>
+<p class="ket">Isi template di folder skill, lalu ganti bagian yang ditandai kuning.</p>
+<div class="prompt" data-label="Prompt data sendiri">Tolong analisa data perusahaan saya di berkas [nama berkas]. Kalau ada informasi yang kurang, tanyakan dulu ke saya.
+
+Profil singkat: [jenis usaha] di [provinsi], [jumlah] karyawan (tahun lalu [jumlah]), biaya gaji Rp[jumlah] setahun. Pembanding di bursa: [kode emiten].
+
+Pakai semua skill yang cocok dengan data saya, lalu gabungkan menjadi satu report HTML dan satu slide PPTX di folder hasil/. Di chat cukup tuliskan ringkasan satu layar: kesimpulan utama, tiga temuan terpenting, dan tiga keputusan yang perlu diambil direksi.</div>
+<div class="catatan">
+<p><b>Data rahasia?</b> Samarkan dulu di komputer Anda tanpa AI. Rasio dan kesimpulannya tetap sama. Contoh untuk data bulanan:</p>
+<code class="perintah">python skills/laporan-analisa/scripts/samarkan_paket.py Data.xlsx --out Data-samaran.xlsx</code>
+</div>
+</section>
+
+
+</main>
+<footer>Disusun dengan TQ Board Insight | totalquality.co.id</footer>
+
+<script>
+document.querySelectorAll('.prompt').forEach(function(el){
+  var t=el.textContent.trim();
+  el.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[([^\]]+)\]/g,'<span class="isian">[$1]</span>');
+  var win=document.createElement('div');win.className='jendela'+(el.dataset.gaya==='utama'?' utama':'');
+  var bar=document.createElement('div');bar.className='bar';
+  var lampu=document.createElement('span');lampu.className='lampu';lampu.setAttribute('aria-hidden','true');lampu.innerHTML='<i></i><i></i><i></i>';
+  var judul=document.createElement('span');judul.className='judul';judul.textContent=el.dataset.label||'Prompt';
+  var ikonSalin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var ikonCek='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var b=document.createElement('button');b.className='copy';b.type='button';b.title='Salin prompt';b.setAttribute('aria-label','Salin prompt');b.innerHTML=ikonSalin;
+  var selesai=function(){b.innerHTML=ikonCek;b.title='Tersalin';b.classList.add('ok');setTimeout(function(){b.innerHTML=ikonSalin;b.title='Salin prompt';b.classList.remove('ok');},1500);};
+  var cadangan=function(){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);selesai();
+  };
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(selesai,cadangan);}else{cadangan();}
+  });
+  bar.appendChild(lampu);bar.appendChild(judul);bar.appendChild(b);
+  el.parentNode.insertBefore(win,el);win.appendChild(bar);win.appendChild(el);
+});
+</script>
+</body>
+</html>
